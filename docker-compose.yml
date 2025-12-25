@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  engine:
+    build:
+      context: ./engine
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./engine:/app
+    command: ["python", "main.py"]
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    ports:
+      - "8008:8008"
+    volumes:
+      - ./server:/app
+    command: ["node", "server.js"]  
